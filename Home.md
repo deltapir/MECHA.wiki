@@ -1,7 +1,7 @@
 # Cos'è MECHA
 MECHA è un software di calcolo scritto in Python utilizzando intelligenza artificiale generativa "LLM".
 
-Vuole essere un _aiutante_ ai progettisti termotecnici, un contenitore di formule usate ogni giorni dai tecnici per aiutarli nella progettazione quotidiana.
+Vuole essere un _aiutante_ dei progettisti termotecnici, un contenitore di formule usate ogni giorni dai tecnici per aiutarli nella quotidianità.
 
 # Ambiti di applicazione
 MECHA è divisa in quattro moduli:
@@ -9,6 +9,8 @@ MECHA è divisa in quattro moduli:
 * HVAC
 * Vapore e condensa
 * Gas Compressi
+
+Sono contenute e verranno aggiunte le formule di progettazione usate quotidianamente in questi quattro ambiti. Per esempio: computi metrici di tubazioni e canali, calcolo delle perdite di carico, dimensionamento vasi di espansione e accumuli, calcolo vapore di flash... Rimando alle altre pagine di questo Wiki per maggiori dettagli.
 
 # A chi è destinato MECHA
 MECHA è destinato a tutti i professionisti e studi tecnici come anche studenti universitari alle prime armi in ambito termotecnico.
