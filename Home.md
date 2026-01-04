@@ -1,5 +1,6 @@
 # Cos'è MECHA
 MECHA è un software di calcolo scritto in Python utilizzando intelligenza artificiale generativa "LLM".
+
 Vuole essere un _aiutante_ ai progettisti termotecnici, un contenitore di formule usate ogni giorni dai tecnici per aiutarli nella progettazione quotidiana.
 
 # Ambiti di applicazione
