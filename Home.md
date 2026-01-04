@@ -17,5 +17,5 @@ MECHA è destinato a tutti i professionisti e studi tecnici come anche studenti 
 # Filosofia
 Da ingegnere, conosco benissimo la frustrazione nel voler conoscere le formule che ci sono dietro ad ogni numero che viene calcolato. Per questo, ogni finestra di calcolo di MECHA è corredata di spiegazioni comprensive di formule, costanti, campo di validità della formula, fonti e riferimenti, unità di misura.
 
-#DISCLAIMER
-MECHA non è un consulente e non sostituisce l'attività di consulenza impiantistica. Ogni utente e utilizzatore dell'applicazione è responsabile dei risultati che ottiene.
+# DISCLAIMER
+MECHA non è un consulente e non sostituisce l'attività di consulenza impiantistica. Ogni utente dell'applicazione è responsabile dei risultati che ottiene.
