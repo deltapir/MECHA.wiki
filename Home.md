@@ -5,7 +5,7 @@ Vuole essere un aiutante ai progettisti termotecnici, un contenitore di formule 
 MECHA è stato progettato da un termotecnico: pertanto, possiede (si spera) tutte le comodità che un termotecnico si aspetta.
 
 # Ambiti di applicazione
-MECHA è divisa in questi quattro moduli:
+MECHA è divisa in quattro moduli:
 * Fluidi
 * HVAC
 * Vapore e condensa
