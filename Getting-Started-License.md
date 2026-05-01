@@ -6,9 +6,11 @@ Everything you need to know about the current Beta access and what to expect whe
 
 ## Contents
 
-- [Current status: Open Beta](#current-status-open-beta)
-- [Roadmap to general availability](#roadmap-to-general-availability)
-- [Future licensing model](#future-licensing-model)
+- [License \& Beta](#license--beta)
+  - [Contents](#contents)
+  - [Current status: Open Beta](#current-status-open-beta)
+  - [Roadmap to general availability](#roadmap-to-general-availability)
+  - [Future licensing model](#future-licensing-model)
 
 ---
 

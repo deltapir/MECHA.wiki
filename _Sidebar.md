@@ -2,9 +2,9 @@
 
 
 ## 🚀 Getting Started
-- [Installation](Getting-Started_Installation)
-- [First Launch](Getting-Started_First-Launch)
-- [License & Beta](Getting-Started_License)
+- [Installation](Getting-Started-Installation)
+- [First Launch](Getting-Started-First-Launch)
+- [License & Beta](Getting-Started-License)
 
 
 ## 🧰 Core Concepts
