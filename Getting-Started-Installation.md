@@ -6,12 +6,14 @@ How to download, install, and launch MECHA for the first time on Windows.
 
 ## Contents
 
-- [Requirements](#requirements)
-- [Download](#download)
 - [Installation](#installation)
-- [Antivirus Warning](#antivirus-warning)
-- [First Launch](#first-launch)
-- [Uninstalling](#uninstalling)
+  - [Contents](#contents)
+  - [Requirements](#requirements)
+  - [Download](#download)
+  - [Installation](#installation-1)
+  - [Antivirus Warning](#antivirus-warning)
+  - [First Launch](#first-launch)
+  - [Uninstalling](#uninstalling)
 
 ---
 
@@ -20,7 +22,6 @@ How to download, install, and launch MECHA for the first time on Windows.
 - **OS**: Windows 10/11 (64-bit)
 - **Disk space**: ~500 MB
 - **RAM**: 4 GB minimum, 8 GB recommended
-- No Python or additional runtime required — MECHA is a self-contained application
 
 ---
 
