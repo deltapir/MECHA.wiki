@@ -122,7 +122,7 @@ MECHA includes a built-in **Library Wizard** (accessible from *Main Page → Edi
 
 1. Open the Wizard from *Settings → Libraries → Wizard*
 2. Click **Open** and select `libraries/piping.json`
-3. In the tree, expand **Materiali Tubazioni** (_which means **piping material**)
+3. In the tree, expand **Materiali Tubazioni** ( which means **piping material**)
 4. Click **+** to add a new material group — type a name (e.g. *Copper*)
 5. Add individual DN entries with the inner diameter, outer diameter and kg/m values
 6. Click **Save**
