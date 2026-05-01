@@ -19,7 +19,7 @@ For underlying theory, formulas, assumptions, and bibliographic references, ever
 
 ## Where to start
 
-- **First time using MECHA?** → [Installation and first launch](Getting-Started_Installation)
+- **First time using MECHA?** → [Installation and first launch](Getting-Started-Installation)
 - **Looking for a specific module?** → use the sidebar on the left
 - **Running into an issue?** → [Common Errors](Troubleshooting_Common-Errors) or [FAQ](Troubleshooting_FAQ)
 
