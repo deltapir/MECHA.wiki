@@ -58,6 +58,8 @@ This is a known false positive with PyInstaller-packaged applications. MECHA doe
 2. The MECHA home page appears 
 3. Start design!
 
+   
+
 > ℹ️ **Note**
 > First launch may take a few seconds longer while the application initialises its cache and configuration files. Subsequent launches are faster.
 
