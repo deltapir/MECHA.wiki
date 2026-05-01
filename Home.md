@@ -6,7 +6,7 @@ For underlying theory, formulas, assumptions, and bibliographic references, ever
 
 ---
 
-## Bundles available in v0.2.4
+## Bundles 
 
 | Bundle | Scope |
 |---|---|
