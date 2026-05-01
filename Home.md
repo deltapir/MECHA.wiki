@@ -1,7 +1,8 @@
 # MECHA — User Documentation
 
 **MECHA** is a free engineering software suite for thermal engineering and HVAC design.
-This wiki explains **how to use it**. For underlying theory, formulas, assumptions, and bibliographic references, every module embeds a dedicated panel directly within the application.
+This wiki explains **how to use it**. 
+For underlying theory, formulas, assumptions, and bibliographic references, every module embeds a dedicated panel directly within the application.
 
 ---
 
@@ -9,10 +10,10 @@ This wiki explains **how to use it**. For underlying theory, formulas, assumptio
 
 | Bundle | Scope |
 |---|---|
-| [💨 HVAC](HVAC_Ductwork) | Ductwork, psychrometrics, Mollier diagram, bill of materials |
-| [🔩 Fluids](Fluids_Piping) | Pipe sizing, plant equipment, bill of materials |
-| [♨️ Steam and Condensate](Steam_Piping) | Steam piping, condensate networks, flash steam |
-| [🔧 Compressed Gases](Compressed-Gases_Piping) | Compressed air and gas piping networks |
+| 🌡️ **HVAC** | Everything about HVAC design |
+| 💧 **Fluids** | All you need to design a pipework and thermal plant |
+| ♨️ **Steam and Condensate** | Steam piping, condensate networks, flash steam |
+| ⚡ **Compressed Gases** | Compressed air and gas piping networks |
 
 ---
 
