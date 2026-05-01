@@ -4,6 +4,15 @@
 
 Important instructions and guidelines before you start using MECHA
 
+## Contents
+
+- [MECHA is ready to use out of the box](#mecha-is-ready-to-use-out-of-the-box)
+- [What are the libraries?](#what-are-the-libraries)
+- [Why build your own library?](#why-build-your-own-library)
+- [English translation of library files](#english-translation-of-library-files)
+- [Managing your libraries with the Wizard](#managing-your-libraries-with-the-wizard)
+- [Backups and Restore](#backups-and-restore)
+
 ---
 
 ## MECHA is ready to use out of the box

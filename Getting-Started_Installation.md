@@ -4,6 +4,15 @@
 
 How to download, install, and launch MECHA for the first time on Windows.
 
+## Contents
+
+- [Requirements](#requirements)
+- [Download](#download)
+- [Installation](#installation)
+- [Antivirus Warning](#antivirus-warning)
+- [First Launch](#first-launch)
+- [Uninstalling](#uninstalling)
+
 ---
 
 ## Requirements
