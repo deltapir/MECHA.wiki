@@ -38,7 +38,7 @@
 
 
 ## 📋 Use Cases
-- Air Distribution Ductwork]
+- Air Distribution Ductwork
 - Heating Expansion Tank
 - Psychrometric Analysis
 - Compressed Air Pipework

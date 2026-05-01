@@ -6,19 +6,27 @@ Every calculation module in MECHA includes a built-in Theory & Bibliography pane
 
 ## Contents
 
-- [The Theory button](#the-theory-button)
-- [What the theory panel is for](#what-the-theory-panel-is-for)
-- [Available offline](#available-offline)
-- [Structure of a theory page](#structure-of-a-theory-page)
+- [Theory Panel](#theory-panel)
+  - [Contents](#contents)
+  - [The theory button](#the-theory-button)
+  - [What the theory panel is for](#what-the-theory-panel-is-for)
+  - [Available offline](#available-offline)
+  - [Structure of a theory page](#structure-of-a-theory-page)
+    - [Overview](#overview)
+    - [Formulas](#formulas)
+    - [Sources and bibliography](#sources-and-bibliography)
+    - [Glossary](#glossary)
 
 ---
 
-## The <span style="color:#2E7D32">Theory</span> button
+## The theory button
 
 Every module that has a theory panel exposes a **green Theory button**.
 The button is visually identical across all modules — same colour, same icon — so you can always easily find it regardless of which module you are using.
 
 Clicking the button **toggles the theory panel open or closed**.
+
+![Theory button](images/theory-button.svg)
 
 ---
 
