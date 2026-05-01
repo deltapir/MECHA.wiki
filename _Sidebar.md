@@ -2,64 +2,60 @@
 
 ---
 
-## 🚀 Per iniziare
-- [Installazione](Per-iniziare_Installazione)
-- [Primo avvio](Per-iniziare_Primo-avvio)
-- [Interfaccia](Per-iniziare_Interfaccia)
-- [Licenza e beta](Per-iniziare_Licenza)
+## 🚀 Getting Started
+- [Installation](Getting-Started_Installation)
+- [First Launch](Getting-Started_First-Launch)
+- [Interface Overview](Getting-Started_Interface)
+- [License & Beta](Getting-Started_License)
 
 ---
 
-## 🧰 Concetti trasversali
-- [Il pannello teoria](Trasversali_Pannello-teoria)
-- [Avvisi e vincoli](Trasversali_Avvisi-e-vincoli)
-- [Glossario](Trasversali_Glossario)
+## 🧰 Core Concepts
+- [Theory Panel](Concepts_Theory-Panel)
+- [Real-Time Constraints](Concepts_Real-Time-Constraints)
+- [Glossary](Concepts_Glossary)
 
 ---
 
-## 💨 Bundle HVAC
-- [Canali aeraulici](HVAC_Canali)
-- [Calcolo termico](HVAC_Calcolo-termico)
-- [Psicrometria](HVAC_Psicrometria)
-- [Diagramma di Mollier](HVAC_Diagramma-di-Mollier)
-- [Computo metrico](HVAC_Computo-metrico)
-- [UTA](HVAC_UTA) *(in sviluppo)*
-- [DataRoom](HVAC_DataRoom) *(in sviluppo)*
+## 💨 HVAC
+- [Ductwork](HVAC_Ductwork)
+- [Psychrometrics](HVAC_Psychrometrics)
+- [Mollier Diagram](HVAC_Mollier-Diagram)
+- [Bill of Materials](HVAC_Bill-of-Materials)
+- [AHU](HVAC_AHU) *(in development)*
+- [DataRoom](HVAC_DataRoom) *(in development)*
 
 ---
 
-## 🔩 Bundle Fluidi
-- [Tubazioni](Fluidi_Tubazioni)
-- [Vaso di espansione](Fluidi_Vaso-di-espansione)
-- [ACS](Fluidi_ACS)
-- [Collettore](Fluidi_Collettore)
-- [Computo metrico](Fluidi_Computo-metrico)
+## 🔩 Fluids
+- [Fluid Piping](Fluids_Piping)
+- [Plant Equipment](Fluids_Plant-Equipment)
+- [Bill of Materials](Fluids_Bill-of-Materials)
 
 ---
 
-## ♨️ Bundle Vapore
-- [Tubazione vapore](Vapore_Tubazione)
-- [Reti condensa](Vapore_Reti-condensa)
-- [Vaso di espansione](Vapore_Vaso-di-espansione)
-- [Vapore flash](Vapore_Flash)
+## ♨️ Steam and Condensate
+- [Steam Piping](Steam_Piping)
+- [Condensate and Flash Steam Piping](Steam_Condensate-Flash-Piping)
+- [Steam Tables](Steam_Tables) *(in development)*
 
 ---
 
-## 🔧 Bundle Gas Compressi
-- [Tubazioni](Gas-Compressi_Tubazioni)
-- [Tool](Gas-Compressi_Tool)
+## 🔧 Compressed Gases
+- [Compressed Gas Piping](Compressed-Gases_Piping)
+- [Flow Rate Conversion](Compressed-Gases_Flow-Rate-Conversion)
 
 ---
 
-## 📋 Casi d'uso
-- [Rete aeraulica](CasiDuso_Rete-aeraulica)
-- [Vaso espansione riscaldamento](CasiDuso_Vaso-espansione-riscaldamento)
-- [Calcolo psicrometrico](CasiDuso_Calcolo-psicrometrico)
-- [Rete aria compressa](CasiDuso_Rete-aria-compressa)
+## 📋 Use Cases
+- [Air Distribution Network](Use-Cases_Air-Distribution-Network)
+- [Heating Expansion Tank](Use-Cases_Heating-Expansion-Tank)
+- [Psychrometric Analysis](Use-Cases_Psychrometric-Analysis)
+- [Compressed Air Network](Use-Cases_Compressed-Air-Network)
 
 ---
 
-## 🆘 Aiuto
-- [Errori comuni](Problemi_Errori-comuni)
-- [FAQ](Problemi_FAQ)
-- [Changelog](Risorse_Changelog)
+## 🆘 Help
+- [Common Errors](Troubleshooting_Common-Errors)
+- [FAQ](Troubleshooting_FAQ)
+- [Changelog](Resources_Changelog)

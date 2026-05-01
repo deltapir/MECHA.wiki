@@ -1,30 +1,33 @@
-# MECHA — Manuale utente
+# MECHA — User Documentation
 
-**MECHA** è un software gratuito di calcolo per la progettazione termotecnica e impiantistica HVAC.  
-Questa wiki spiega **come usarlo**. Per la teoria, le formule e le fonti bibliografiche, ogni modulo ha un pannello dedicato direttamente nell'applicazione.
+**MECHA** is a free engineering software suite for thermal engineering and HVAC design.
+This wiki explains **how to use it**. For underlying theory, formulas, assumptions, and bibliographic references, every module embeds a dedicated panel directly within the application.
 
 ---
 
-## Bundle disponibili in v0.2.4
+## Bundles available in v0.2.4
 
-| Bundle | Descrizione |
+| Bundle | Scope |
 |---|---|
-| [💨 HVAC](HVAC_Canali) | Canali, calcolo termico, psicrometria, Mollier, computo metrico |
-| [🔩 Fluidi](Fluidi_Tubazioni) | Tubazioni, organi di centrale, computo metrico |
-| [♨️ Vapore](Vapore_Tubazione) | Tubazioni vapore, reti condensa, vaso flash |
-| [🔧 Gas Compressi](Gas-Compressi_Tubazioni) | Reti aria/gas compressi |
+| [💨 HVAC](HVAC_Ductwork) | Ductwork, psychrometrics, Mollier diagram, bill of materials |
+| [🔩 Fluids](Fluids_Piping) | Pipe sizing, plant equipment, bill of materials |
+| [♨️ Steam and Condensate](Steam_Piping) | Steam piping, condensate networks, flash steam |
+| [🔧 Compressed Gases](Compressed-Gases_Piping) | Compressed air and gas piping networks |
 
 ---
 
-## Da dove iniziare?
+## Where to start
 
-- **Prima volta con MECHA?** → [Installazione e primo avvio](Per-iniziare_Installazione)
-- **Cerchi un modulo specifico?** → usa la barra laterale a sinistra
-- **Hai un problema?** → [Errori comuni](Problemi_Errori-comuni) o [FAQ](Problemi_FAQ)
+- **First time using MECHA?** → [Installation and first launch](Getting-Started_Installation)
+- **Looking for a specific module?** → use the sidebar on the left
+- **Running into an issue?** → [Common Errors](Troubleshooting_Common-Errors) or [FAQ](Troubleshooting_FAQ)
 
 ---
 
-> 💡 **Nota sulla teoria**  
-> Questa wiki non spiega formule o metodi di calcolo: quella documentazione è **già dentro MECHA**.  
-> In ogni modulo trovi il pannello **Teoria & Bibliografia** con formule, ipotesi, limiti e fonti.  
-> → [Come usare il pannello teoria](Trasversali_Pannello-teoria)
+> 💡 **Note on theory and formulas**
+> This wiki is task-oriented and does not cover formulas or computational methods: that documentation is **embedded inside MECHA**.
+> Every calculation module includes a **Theory & Bibliography** panel with formulas, working assumptions, validity ranges, and bibliographic sources.
+> → [How to use the theory panel](Concepts_Theory-Panel)
+
+---
+
