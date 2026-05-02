@@ -1,5 +1,7 @@
 # Theory Panel
 
+> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+
 > Section: **Core Concepts**
 
 Every calculation module in MECHA includes a built-in Theory & Bibliography panel that documents the formulas, assumptions, and sources behind each result.
