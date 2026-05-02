@@ -1,5 +1,7 @@
 # MECHA — User Documentation
 
+> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+
 **MECHA** is an engineering software suite for thermal engineering and HVAC design.
 This wiki explains **how to use it**. 
 For underlying theory, formulas, assumptions, and bibliographic references, every module embeds a dedicated panel directly within the application.
