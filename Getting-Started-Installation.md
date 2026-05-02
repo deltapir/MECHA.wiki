@@ -1,5 +1,7 @@
 # Installation
 
+> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+
 > Section: **Getting Started**
 
 How to download, install, and launch MECHA for the first time on Windows.
