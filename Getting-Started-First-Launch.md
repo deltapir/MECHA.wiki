@@ -1,5 +1,7 @@
 # First Launch & Libraries
 
+> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+
 > Section: **Getting Started**
 
 Important instructions and guidelines before you start using MECHA

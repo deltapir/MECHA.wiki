@@ -1,5 +1,7 @@
 # License & Beta
 
+> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+
 > Section: **Getting Started**
 
 Everything you need to know about the current Beta access and what to expect when MECHA moves to general availability.
