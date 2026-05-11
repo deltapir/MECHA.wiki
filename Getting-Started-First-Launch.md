@@ -1,6 +1,6 @@
 # First Launch & Libraries
 
-> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+> ℹ️ This page has been updated to match MECHA version `0.2.5`.
 
 > Section: **Getting Started**
 
@@ -19,6 +19,8 @@ Important instructions and guidelines before you start using MECHA
   - [Managing your libraries with the Wizard](#managing-your-libraries-with-the-wizard)
     - [What you can do in the Wizard](#what-you-can-do-in-the-wizard)
     - [Typical workflow: adding a new pipe material](#typical-workflow-adding-a-new-pipe-material)
+    - [Translating a file](#translating-a-file)
+    - [Editing a translation file](#editing-a-translation-file)
   - [Backups and Restore](#backups-and-restore)
     - [Automatic backups](#automatic-backups)
     - [Where are the default files?](#where-are-the-default-files)
@@ -124,7 +126,7 @@ If a translated file is not found, MECHA silently uses the Italian version.
 
 ## Managing your libraries with the Wizard
 
-MECHA includes a built-in **Library Wizard** (accessible from *Main Page → Edit → Settings → Libraries → Wizard*) that lets you create, inspect, and modify your library files without editing JSON by hand.
+MECHA includes a built-in **Library Management Module** - AKA **Wizard** - (accessible from *Main Page → Edit → Settings → Libraries → Wizard*) that lets you create, inspect, and modify your library files without editing JSON by hand.
 
 ### What you can do in the Wizard
 
@@ -151,6 +153,25 @@ MECHA includes a built-in **Library Wizard** (accessible from *Main Page → Edi
 > ℹ️ **Note**
 > The Wizard validates the file structure before saving. If a required field is missing or has an incompatible type, an error message explains exactly what needs to be fixed.
 > Always keep a backup of your library files before making bulk changes — the Wizard creates automatic backups with a timestamp suffix when overwriting an existing file.
+
+### Translating a file
+1. Open the Wizard from *Settings → Libraries → Wizard*
+2. Activate the **Translation Mode**
+3. Click on the **Create translatons** button
+4. You will be asked to chose the `json` file to translate
+5. The wizard will read the file and display its structure, along with the strings to be translated
+6. Select the target language from the supported languages
+7. Translate the strings and save without changing the name and withous changing the saving directory: **keep the name and location suggested by MECHA**
+8. When you **reboot**, MECHA will automatically read the translation files
+
+### Editing a translation file
+1. Open the Wizard from *Settings → Libraries → Wizard*
+2. Activate the **Translation Mode**
+3. The **Open** button becomes **Open Translation**: click on it
+4. You will be asked to open the `json` translation file
+5. Edit the strings and save without changing the name and withous changing the saving directory: **keep the name and location suggested by MECHA**
+8. When you **reboot**, MECHA will automatically read the translation files
+
 
 ## Backups and Restore
 
