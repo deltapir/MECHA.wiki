@@ -3,7 +3,7 @@
 
 ## 🚀 Getting Started
 - [Installation](Getting-Started-Installation)
-- [First Launch](Getting-Started-First-Launch)
+- [First Launch and Libraries](Getting-Started-First-Launch)
 - [License & Beta](Getting-Started-License)
 
 
