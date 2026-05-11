@@ -179,9 +179,11 @@ Leggi le seguenti pagine per mantenere tono, stile e vocabolario coerenti:
 ## Regole stilistiche obbligatorie
 
 - **Lingua**: inglese (come tutte le pagine wiki esistenti)
-- **Nomi campo**: usa sempre il testo esatto come appare nell'UI inglese (file `.ui` o etichette nel codice dopo `tr()`). Se l'UI è solo in italiano, usa la traduzione contestuale più naturale.
+- **Nomi campo**: usa sempre il testo esatto come appare nell'UI inglese (file `.ui`). Se l'UI è solo in italiano, usa la traduzione contestuale più naturale.
+- Non usare MAI nomi di campi, pulsanti o modalità non confermati nel codice sorgente. Se non riesci a trovarli, lascia una nota `[TBD]` invece di inventarli.
 - **Non inventare**: se un campo, un pulsante o una modalità non è confermato nel codice sorgente, non scriverlo. Preferisci lasciare una nota `[TBD]` a inventare.
 - **Non duplicare la teoria**: se ti viene la tentazione di scrivere una formula, fermati — quella roba va nel pannello Teoria, non qui.
 - **Aggiorna il TOC**: l'indice deve corrispondere esattamente alle sezioni presenti.
 - **Versione**: usa la versione estratta da `src/version.py` o dall'ultimo tag Git disponibile.
 - **Sidebar**: dopo aver scritto la pagina, controlla se il modulo è già elencato in `_Sidebar.md`. Se manca, segnalalo all'utente senza modificarlo autonomamente.
+- Le formule vanno scritte in LaTeX tra doppi dollari `$$...$$` e devono essere visualizzate correttamente nella wiki. Se non sei sicuro di come scrivere una formula in LaTeX, lascia una nota `[TBD]` invece di inventarla.
