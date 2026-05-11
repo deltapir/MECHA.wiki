@@ -16,7 +16,7 @@
 - [Ductwork](Bundles-HVAC-Ductworks)
 - [Psychrometrics](Bundles-HVAC-Psychrometrics)
 - [Carrier Diagram](Bundles-HVAC-CarrierDiagram)
-- [Bill of Materials](Bundles-HVAC-BillOfMaterials)
+- [Bill of Quantities](Bundles-HVAC-BillOfQuantities)
 - AHU *(in development)*
 - DataRoom *(in development)*
 
