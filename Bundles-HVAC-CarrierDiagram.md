@@ -1,6 +1,7 @@
 # Carrier Diagram — HVAC
 
 > **Bundle:** 🌡️ HVAC
+
 > ℹ️ This page has been updated to match MECHA version `0.2.5`.
 
 > ⚠️ **This module is currently under active design and development.**
