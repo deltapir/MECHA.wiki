@@ -1,4 +1,4 @@
-# Ductwork — Canali HVAC
+# Ductwork — HVAC
 
 > **Bundle:** 🌡️ HVAC
 
@@ -10,7 +10,7 @@ Sizes and verifies individual duct branches: given a flow rate it dimensions the
 
 ## Contents
 
-- [Ductwork — Canali HVAC](#ductwork--canali-hvac)
+- [Ductwork — HVAC](#ductwork--hvac)
   - [Contents](#contents)
   - [Purpose](#purpose)
   - [When to use it](#when-to-use-it)
