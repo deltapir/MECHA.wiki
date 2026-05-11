@@ -22,7 +22,7 @@
 
 ### 💧 Fluids
 - [Fluid Piping](Bundles-Fluids-Piping)
-- [Plant Equipment](Bundles-Fluids-PlanEquipment)
+- [Plant Equipment](Bundles-Fluids-PlantEquipment)
 - [Bill of Quantities](Bundles-Fluids-BillOfQuantities)
 
 
