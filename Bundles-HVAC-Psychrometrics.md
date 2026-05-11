@@ -1,6 +1,7 @@
 # Psychrometrics — HVAC
 
 > **Bundle:** 🌡️ HVAC
+
 > ℹ️ This page has been updated to match MECHA version `0.2.5`.
 
 Calculates the complete psychrometric state of moist air: enter any two of the four primary parameters and MECHA derives all the others instantly.
