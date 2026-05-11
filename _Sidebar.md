@@ -21,9 +21,9 @@
 - DataRoom *(in development)*
 
 ### 💧 Fluids
-- Fluid Piping
-- Plant Equipment
-- Bill of Materials
+- [Fluid Piping](Bundles-Fluids-Piping)
+- [Plant Equipment](Bundles-Fluids-PlanEquipment)
+- [Bill of Quantities](Bundles-Fluids-BillOfQuantities)
 
 
 ### ♨️ Steam and Condensate
