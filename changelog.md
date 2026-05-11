@@ -1,18 +1,43 @@
 
 ## Table of Contents
-- [0.2.4](#024)
-  - [Fix](#fix)
-  - [Edit](#edit)
+- [0.2.5](#025)
   - [New](#new)
-- [0.2.3](#023)
-  - [New](#new-1)
+  - [Edit](#edit)
+  - [Fix](#fix)
+- [0.2.4](#024)
   - [Fix](#fix-1)
-- [0.2.2](#022)
+  - [Edit](#edit-1)
+  - [New](#new-1)
+- [0.2.3](#023)
   - [New](#new-2)
   - [Fix](#fix-2)
-- [0.2.1](#021)
-  - [Fix](#fix-3)
+- [0.2.2](#022)
   - [New](#new-3)
+  - [Fix](#fix-3)
+- [0.2.1](#021)
+  - [Fix](#fix-4)
+  - [New](#new-4)
+
+# 0.2.5
+
+## New
+
+- Hello World! From now on, MECHA will also be available in English. You can easily set your preferred language (for now, Italian and English) on the settings page.
+- New English version of MECHA website.
+- New Wiki Page in the GitHub page: here you can understand **how to use** MECHA. Some pages are still under active writing phase. As much as possible, I’ll try to keep these pages updated.
+- Your json libraries can also be shared with your colleagues in different languages: just edit the json translation files. In this way you don't need to duplicate the whole json library with the translation, but provide only the json translation files.
+- New theory for Piping Interface.
+- From now on, changelog will be in english only!
+
+## Edit
+
+- The setting page has a new GUI: a preview of what's coming in future versions 🙂
+- The calculation of the manifold in the plant equipment module is now compliant with the ANTA association calculation method
+- The Wizard GUI has been improved and now supports editing translation files
+
+## Fix
+
+- Corrected the name of the Carrier diagram
 
 # 0.2.4
 
