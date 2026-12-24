@@ -2,9 +2,9 @@
 
 > **Bundle:** 🌡️ HVAC
 
-> ℹ️ This page has been updated to match MECHA version `0.2.5`.
+> ℹ️ This page has been updated to match MECHA version `0.5.0`.
 
-Sizes and verifies individual duct branches: given a flow rate it dimensions the duct cross-section against one or more design constraints; given a known cross-section it calculates the maximum allowable flow rate.
+Checks, sizes and verifies a single air duct: given a flow rate it calculates velocity and pressure losses of a known duct, or finds the size that meets your limits; given a known duct it calculates the maximum flow rate it can carry. Rectangular and circular ducts are supported.
 
 ---
 
@@ -15,66 +15,149 @@ Sizes and verifies individual duct branches: given a flow rate it dimensions the
   - [Purpose](#purpose)
   - [When to use it](#when-to-use-it)
   - [Workflow](#workflow)
+    - [Checking a known duct](#checking-a-known-duct)
+    - [Sizing a duct](#sizing-a-duct)
+    - [Finding the maximum flow rate](#finding-the-maximum-flow-rate)
   - [Inputs](#inputs)
+    - [Properties](#properties)
+    - [Duct](#duct)
+    - [Calculations](#calculations)
   - [Outputs](#outputs)
   - [Calculation modes](#calculation-modes)
-    - [Flow rate → Dimension](#flow-rate--dimension)
-    - [Dimension → Flow rate](#dimension--flow-rate)
+    - [Type of Calculation and the P / V boxes](#type-of-calculation-and-the-p--v-boxes)
+    - [Checking a known duct (Pressure losses, Velocity, PL and Velocity)](#checking-a-known-duct-pressure-losses-velocity-pl-and-velocity)
+    - [Sizing (boxes A, B, D)](#sizing-boxes-a-b-d)
+    - [Maximum flow rate (Flow rate)](#maximum-flow-rate-flow-rate)
+  - [Units and default values](#units-and-default-values)
+  - [Recent Calculations and saving in the project](#recent-calculations-and-saving-in-the-project)
+  - [Exporting a report](#exporting-a-report)
+  - [Messages you may see](#messages-you-may-see)
   - [Practical tips](#practical-tips)
 
 ---
 
 ## Purpose
 
-The **Ductwork** module sizes and verifies individual duct branches using the Darcy–Weisbach equation with the Colebrook–White friction factor. Air properties (density, kinematic viscosity) are derived automatically from the air temperature.
+The **Ductwork** window checks and sizes individual air duct branches. The air properties (density and kinematic viscosity) are calculated from the air temperature and from the altitude of the site; the roughness comes from the duct material.
 
-It supports both **rectangular** and **circular** cross-sections and operates in two workflow directions:
+You can use it in three ways:
 
-- **Flow rate → Dimension** — given the flow rate, dimensions the duct cross-section so that pressure drop, velocity, or both stay within the design limits. The missing dimension can be calculated automatically or entered manually.
-- **Dimension → Flow rate** — given a duct of known cross-section, calculates the maximum flow rate it can carry without exceeding pressure drop, velocity, or both constraints simultaneously.
+- **Check a known duct** — you enter the duct and the flow rate; MECHA calculates the velocity and the pressure losses per metre and tells you whether they stay within your limits.
+- **Size a duct** — you enter the flow rate and your limits; MECHA finds the missing dimension (side A, side B, or the diameter) as a multiple of the **Step**.
+- **Find the maximum flow rate** — you enter the duct and your limits; MECHA calculates the largest flow rate that respects them.
+
+The equations and the working assumptions are not repeated here: they are in the green **Theory** panel of the window (see the box at the end of this page).
 
 ---
 
 ## When to use it
 
-- During preliminary HVAC design to size the main supply and return branches
-- To check that velocity and pressure drop stay within comfort or energy limits on a critical branch
-- To back-calculate the maximum flow rate a given duct section can carry without exceeding design thresholds
-- When retrofitting an existing ductwork network and you need to verify hydraulic performance
+- During preliminary HVAC design, to size the main supply and return branches
+- To check that velocity and pressure losses stay within comfort or energy limits on a critical branch
+- To find the maximum flow rate that an existing or assumed duct can carry within your limits
+- To compare a rectangular and a circular solution for the same flow rate
+- To keep a list of the ducts you have calculated, save it in the project and export it as a PDF report
+
+> The sizing of a whole network of ducts with fittings is the subject of the *Duct networks* window, which is not described on this wiki yet.
 
 ---
 
 ## Workflow
 
-1. Open MECHA and click **Ductwork** on the splash screen.
-2. Enter the **air temperature** (°C). Density and kinematic viscosity are updated immediately.
-3. Set the design limits — **max velocity** (m/s) and **max pressure drop** (Pa/m).
-4. Select the **geometry**: Rectangular or Circular.
-5. Select the **duct material** from the dropdown. The roughness ε is filled in automatically from `hvac_materials.json`; you can override it manually.
-6. Enter the duct **dimensions** (A and B in mm for rectangular, D in mm for circular).  
-   Use the **Step** field to define the rounding increment (default 25 mm). Arrow keys ↑↓ and the mouse scroll wheel adjust dimensions by one step at a time.
-7. Select the **Type of Calculation** from the dropdown (see [Calculation modes](#calculation-modes) below).
-8. Enter the **flow rate** (m³/h) if required by the selected mode.
-9. Read the results — velocity, pressure drop per metre, and equivalent diameter — updated in real time.
+Open MECHA and click **Ductwork** on the splash screen.
+
+![Ductwork window](images/Bundles-HVAC-Ductworks-1.png)
+
+*Office supply duct, 600 × 400 mm in smooth galvanized sheet steel, carrying 3000 m³/h at 20 °C and sea level (Type of Calculation: PL and Velocity): Pressure Losses 0.28 Pa/m and Velocity 3.47 m/s are both within the limits (1.0 Pa/m and 5.0 m/s) and turn green.*
+
+### Checking a known duct
+
+1. In **Properties** enter the **Temperature** and the **Altitude** of the site (leave the Altitude empty for sea level). **Density** and **Viscosity kin.** are updated.
+2. Choose the **Material**. The **Roughness** is filled in from the library.
+3. Enter the limits **Pressure losses max.** and **Max. velocity**.
+4. Choose the **Geometry** (**Rectangular** or **Circular**).
+5. In **Type of Calculation** choose **Pressure losses**, **Velocity** or **PL and Velocity**, depending on the limit you want to verify.
+6. In **Duct** type the dimensions: **A** and **B** for a rectangular duct, **Diameter** for a circular one. Leave the boxes next to them unticked.
+7. In **Calculations** type the **Flow rate**.
+8. Read **Pressure losses**, **Velocity** and **Diameter eq.**. The values that you are verifying turn green if they are within the limit and red if they are not.
+
+### Sizing a duct
+
+1. Fill in **Properties** as in the previous scenario. In **Type of Calculation** choose the limits to respect: **Pressure losses**, **Velocity** or **PL and Velocity**.
+2. Choose the **Geometry**.
+3. Set the **Step**: the size will be a multiple of it (default 25 mm).
+4. Rectangular duct: type one side and tick the box next to the side you want MECHA to calculate. For example, type **B** and tick the box next to **A**: the **A** field is greyed out and MECHA fills it in. Circular duct: tick the box next to **Diameter**.
+5. Type the **Flow rate**.
+6. Read the calculated dimension, **Pressure losses**, **Velocity** and **Diameter eq.**.
+
+![Sizing a rectangular duct](images/Bundles-HVAC-Ductworks-2.png)
+
+*Sizing side A of the same supply duct: with B = 300 mm and 3000 m³/h, ticking the box next to A makes MECHA calculate A = 575 mm (a multiple of the 25 mm Step), with Pressure Losses 0.66 Pa/m, Velocity 4.83 m/s and Diameter eq. 448 mm.*
+
+### Finding the maximum flow rate
+
+1. Fill in **Properties** and the limits as above.
+2. In **Type of Calculation** choose **Flow rate**. The **Flow rate** field becomes read-only: it is now a result.
+3. Tick the **P** box, the **V** box, or both, to choose which limits apply (see [below](#type-of-calculation-and-the-p--v-boxes)).
+4. Type the dimensions of the duct.
+5. Read the **Flow rate**, with the **Pressure losses** and the **Velocity** that correspond to it.
+
+![Maximum flow rate](images/Bundles-HVAC-Ductworks-3.png)
+
+*Maximum flow rate of a 500 × 300 mm duct with Type of Calculation set to Flow rate and both limits applied: Flow rate becomes a result, 2700.00 m³/h, limited by the velocity (5.00 m/s), with Pressure Losses of 0.75 Pa/m.*
 
 ---
 
 ## Inputs
 
-| Field | Description | Unit | Notes |
-|---|---|---|---|
-| Temperature | Air dry-bulb temperature | °C | Used to compute ρ and ν |
-| Max velocity | Design velocity limit | m/s | Used as constraint in sizing and flow-rate modes |
-| Max pressure drop | Design PDC limit | Pa/m | Used as constraint in sizing and flow-rate modes |
-| Geometry | Rectangular or Circular | — | Switches the active dimension fields |
-| Material | Duct material | — | Sets ε automatically from library |
-| Roughness ε | Absolute roughness | mm | Editable; overrides the library value |
-| A | Side of rectangular duct | mm | |
-| B | Side of rectangular duct | mm | |
-| D | Diameter of circular duct | mm | |
-| Step | Rounding increment for dimensions | mm | Default 25 mm |
-| Aspect ratio | Max ratio A/B (rectangular only) | — | Highlighted in red when exceeded |
-| Flow rate | Volume flow rate | m³/h | Input when not in Flow Rate mode |
+The window has three groups: **Properties**, **Duct** and **Calculations**. A line to the right of each numeric field shows its unit: you can change it (see [Units and default values](#units-and-default-values)).
+
+### Properties
+
+| Field | Description | Notes |
+|---|---|---|
+| **Temperature** | Air temperature | Used to calculate density and viscosity |
+| **Altitude** | Altitude of the site above sea level | From −500 to 10 000 m. Empty = sea level. Outside this range the field turns red, the value is not used and no results are shown. It affects density and viscosity |
+| **Density** | Air density | Calculated from Temperature and Altitude: it is recalculated, and overwritten, every time you change one of them |
+| **Viscosity kin.** | Kinematic viscosity of the air | Calculated from Temperature and Altitude, like Density |
+| **Pressure losses max.** + **P** box | Limit of the pressure losses per metre of duct | Pa/m by default. The **P** box says that this limit is applied |
+| **Max. velocity** + **V** box | Limit of the air velocity | m/s by default. The **V** box says that this limit is applied |
+| **Material** | Duct material | The list comes from the *Material duct* library |
+| **Geometry** | **Rectangular** or **Circular** | Enables the fields of the chosen shape |
+| **Roughness** | Absolute roughness of the duct wall | mm. It is filled in when you choose the material, with the value of the library (for example 0.03 mm for PVC and 0.09 mm for smooth galvanized sheet steel); you can overwrite it |
+| **Type of Calculation** | What MECHA checks or calculates | **Pressure losses**, **Velocity**, **PL and Velocity**, **Flow rate** — see [Calculation modes](#calculation-modes) |
+
+### Duct
+
+| Field | Description | Notes |
+|---|---|---|
+| **A** + box | Side A of the rectangular duct | mm. The box asks MECHA to calculate this side |
+| **B** + box | Side B of the rectangular duct | mm. The box asks MECHA to calculate this side |
+| **Diameter** + box | Diameter of the circular duct | mm. The box asks MECHA to calculate the diameter |
+| **Step** | Increment of the dimensions | mm, default 25. See [below](#step) |
+| **Ratio** + box | Maximum ratio between the longer and the shorter side | Rectangular only. See [below](#ratio) |
+
+With a rectangular duct the **Diameter** field is disabled and empty; with a circular duct **A**, **B** and **Ratio** are disabled.
+
+#### Step
+
+The **Step** is the increment of the dimensions:
+
+- click in **A**, **B** or **Diameter** and press the **↑** or **↓** key, or turn the mouse wheel over the field: the value goes up or down by one step (it does not go below 0);
+- when MECHA calculates a dimension (sizing), it rounds it **up** to the next multiple of the step, so the limits are respected;
+- when you change the **Step**, the dimensions already typed are rounded to the nearest multiple of the new step.
+
+#### Ratio
+
+The **Ratio** field is the maximum ratio between the longer and the shorter side (default **3**, that is 3:1). You can type values from 1 to 99.99. The box next to it turns the check on and off (on by default); it is disabled for a circular duct.
+
+The check only **signals**: if the ratio of the sides is above the limit, the **A**, **B** and **Ratio** fields are highlighted. MECHA does not stop the calculation and does not change the size.
+
+### Calculations
+
+| Field | Description | Notes |
+|---|---|---|
+| **Flow rate** | Air flow rate | m³/h by default. It is an input, except in **Flow rate** mode, where it is a result |
 
 ---
 
@@ -82,76 +165,144 @@ It supports both **rectangular** and **circular** cross-sections and operates in
 
 | Result | Description | Unit |
 |---|---|---|
-| Density ρ | Air density at the given temperature | kg/m³ |
-| Kinematic viscosity ν | Air kinematic viscosity at the given temperature | m²/s |
-| Equivalent diameter D_eq | Hydraulic diameter of a rectangular duct | mm |
-| Velocity | Mean air velocity in the duct | m/s |
-| Pressure drop | Distributed pressure loss per unit length | Pa/m |
-| Flow rate | Maximum allowable flow rate (Flow Rate mode only) | m³/h |
+| **Flow rate** | Maximum flow rate allowed by the active limits (only in **Flow rate** mode) | m³/h |
+| **Pressure losses** | Pressure losses per metre of duct | Pa/m |
+| **Velocity** | Mean air velocity in the duct | m/s |
+| **Diameter eq.** | Equivalent diameter of the section (for a circular duct, the diameter) | mm |
+| **A**, **B** or **Diameter** | The dimension calculated by MECHA, when its box is ticked | mm |
+| **Density**, **Viscosity kin.** | Air properties calculated from temperature and altitude | kg/m³, m²/s |
 
-Results are highlighted in **green** when within the design limits and in **red** when the limit is exceeded.
+**Pressure losses** and **Velocity** are shown on a green background when the value is within the limit that is applied and on a red background when it is not. If you enter something that cannot be calculated (an empty or invalid field), the results stay empty: MECHA never shows 0 in place of a missing value.
+
+![Results in green and in red](images/Bundles-HVAC-Ductworks-4.png)
+
+*A 1000 × 500 mm duct carrying 9500 m³/h: Pressure Losses (0.41 Pa/m) are within the 1.0 Pa/m limit and turn green, while Velocity (5.28 m/s) is above the 5.0 m/s limit and turns red.*
 
 ---
 
 ## Calculation modes
 
-Select the direction from the **Calculation type** dropdown. The active constraint checkboxes (P for pressure drop, V for velocity) update automatically.
+### Type of Calculation and the P / V boxes
 
-Alternatively, you can use the constraint checkboxes to select which limits to apply:
+The **Type of Calculation** menu and the **P** and **V** boxes next to the limits are always in agreement:
 
-| Checkboxes | Applied constraint |
+| Type of Calculation | P box | V box | Limit applied |
+|---|---|---|---|
+| **Pressure losses** | on | off | Pressure losses max. |
+| **Velocity** | off | on | Max. velocity |
+| **PL and Velocity** | on | on | Both |
+| **Flow rate** | on | on | Both, until you change the boxes |
+
+- At least one of the two boxes is always on: if you untick the only box that is on, MECHA ticks the other one.
+- Outside **Flow rate** mode, ticking or unticking a box changes the menu (for example, ticking **V** while **Pressure losses** is selected changes it to **PL and Velocity**).
+- In **Flow rate** mode the menu stays on **Flow rate** and you choose the limits with the boxes.
+
+### Checking a known duct (Pressure losses, Velocity, PL and Velocity)
+
+You type the dimensions and the flow rate; MECHA calculates **Pressure losses**, **Velocity** and **Diameter eq.** and colours green or red the results that are being verified:
+
+| Mode | What is verified |
 |---|---|
-| P only | Flow rate limited by max pressure drop |
-| V only | Flow rate limited by max velocity |
-| P + V | Flow rate limited by both — the more restrictive value applies |
+| **Pressure losses** | Pressure losses ≤ Pressure losses max. |
+| **Velocity** | Velocity ≤ Max. velocity |
+| **PL and Velocity** | Both limits at the same time |
 
-### Flow rate → Dimension
+### Sizing (boxes A, B, D)
 
-> Modes: **Pressure Drop** · **Velocity** · **PDC + Velocity**
+Tick a box next to a dimension and MECHA calculates it, instead of you typing it:
 
-Known inputs: flow rate, duct geometry, and the constraint limits.  
-The module calculates velocity and pressure drop per metre for the given cross-section and highlights each result in **green** (within limit) or **red** (exceeded).
+- **Rectangular duct** — tick the box next to **A** (you type **B**) or next to **B** (you type **A**). Only one of the two boxes can be ticked: ticking one unticks the other.
+- **Circular duct** — tick the box next to **Diameter**.
 
-The active constraint determines what is checked:
+MECHA looks for the smallest multiple of the **Step** that respects all the limits that are active (**P**, **V** or both). You need a **Flow rate** greater than 0. The **Ratio** is not used to choose the size: it only highlights the sides if the ratio is above the limit.
 
-| Mode | Checked constraint |
+The sizing boxes are not available in **Flow rate** mode (they are disabled and unticked).
+
+### Maximum flow rate (Flow rate)
+
+You type the dimensions of the duct (all of them, no sizing box) and choose with the **P** and **V** boxes which limits apply. MECHA calculates the maximum **Flow rate** that respects them; if both are active, the flow rate that respects both is the result. **Pressure losses** and **Velocity** show the values that correspond to that flow rate.
+
+---
+
+## Units and default values
+
+**Units.** Click the unit shown to the right of a field (or on the header of a column of the table of recent calculations): a menu lists the available units. The change applies to all the fields of the same quantity, in this window only, and is saved in the project together with the recent calculations. The menu also has **Use as the default for "…"** and **Restore default**, to make the unit permanent.
+
+**Default values.** When the window opens the fields are filled in with default values: for example 20 °C, altitude 0 m, 5 m/s, 1 Pa/m, step 25 mm, ratio 3 with the check on, **Rectangular**, **Pressure losses** and **PVC**. You can change them:
+
+- right-click on a field: **Save as default for this app** or **Save as default for all HVAC**, and **Restore Factory Settings**;
+- **Edit → Restore Default Settings**: puts all the fields back to the default values (MECHA asks for confirmation if some of them are different);
+- **Edit → Default settings for this app…**: opens the Settings page with the default values of this window.
+
+<!-- ![Unit menu and default values](images/Bundles-HVAC-Ductworks-5.png) -->
+
+---
+
+## Recent Calculations and saving in the project
+
+The **Calculations** group has three buttons: **Save Duct**, **Recent Calculations -->** and the green **Theory** button.
+
+1. Click **Save Duct** to add the duct on screen to the table. You need a valid flow rate (greater than 0) and valid dimensions; otherwise MECHA warns you.
+2. Click **Recent Calculations -->** to show or hide the **Recent Calculations** panel with the table.
+3. The table has the columns **Name**, **Geometry**, **Flow rate**, **A**, **B**, **Verification**, **Pressure Drop**, **Vel.**, **Temperature** and **Material**. Double-click the **Name** to rename the row (new rows are named *Duct 1*, *Duct 2*…).
+4. Select a row and use the buttons below the table:
+   - **Open Duct** loads the row back into the window and recalculates (flow rate, altitude, temperature, limits, material, geometry, dimensions and type of calculation);
+   - **Delete Duct** removes the row;
+   - **Up** and **Down** move the row.
+5. Choose **Menu → Save to Project** to store the table and the units in the project. See [Projects](Concepts-Projects).
+6. If you close the window while the table has changes that are not in the project, MECHA asks **The recent calculations are not in the project yet. Save them?** (**Save**, **Discard**, **Cancel**).
+
+You can choose which columns to show with **Edit → Table columns...** (see [Table columns](Concepts-Reports#table-columns)).
+
+![Recent Calculations panel](images/Bundles-HVAC-Ductworks-6.png)
+
+*Recent Calculations panel with three solutions for 3000 m³/h saved with Save Duct: rectangular 600 × 400 mm, circular 500 mm, and rectangular 575 × 300 mm (side A sized by MECHA).*
+
+---
+
+## Exporting a report
+
+**Menu → Export...** opens the usual **Export report** window: see [Reports](Concepts-Reports) for all its options. In this window:
+
+- **Selected calculation** exports one duct: the one selected in the table or, if no row is selected, the duct on screen. The PDF lists the inputs (geometry, material, flow rate, dimensions, temperature, altitude, limits, type of check) and the results (velocity and unit pressure drop), followed by the **Outcome**: *Verified*, *Not verified (out of limits)* or *Cannot be verified (missing data)*. The outcome refers to the maximum limits, as on screen; the ratio of the sides is not part of it.
+- **Whole module** exports the table of recent calculations, with the outcome of each duct and a summary (for example *3 of 4 ducts verified*). The columns are those chosen with **Edit → Table columns...**.
+
+<!-- ![Export report window](images/Bundles-HVAC-Ductworks-7.png) -->
+
+> ⚠️ Report export is a beta feature: every PDF carries a diagonal **MECHA BETA** watermark, whatever your license. See [Reports](Concepts-Reports) and [License & Beta](Getting-Started-License).
+
+---
+
+## Messages you may see
+
+| Message | What it means |
 |---|---|
-| Pressure Drop | Pressure drop per metre ≤ max PDC |
-| Velocity | Mean velocity ≤ max velocity |
-| PDC + Velocity | Both constraints simultaneously |
-
-**Manual sizing** — enter the dimensions directly and read the verification results.  
-**Auto-sizing** — let MECHA calculate one missing dimension:
-
-- **Rectangular duct**: check the checkbox next to **A** (MECHA calculates A given B and the active constraint) or next to **B** (calculates B given A). Only one side can be auto-sized at a time.
-- **Circular duct**: check the checkbox next to **D** to calculate the diameter.
-
-The auto-sized dimension is always rounded **up** to the next multiple of the Step value, so the constraint is guaranteed to be met.
-
-### Dimension → Flow rate
-
-> Mode: **Flow Rate**
-
-Known inputs: duct cross-section (all dimensions entered manually), constraint limits.  
-MECHA calculates the **maximum flow rate** the duct can carry without exceeding the active constraints.
-
-When both pressure-drop and velocity constraints are active, the result is the more restrictive of the two.
+| **Invalid data** — *Enter a valid flow rate (> 0).* | **Save Duct** needs a flow rate greater than 0 |
+| **Invalid data** — *Enter valid duct dimensions.* | **Save Duct** needs valid dimensions |
+| **No rows selected** — *Select a row in the table before opening the duct.* (or *…before deleting it.*, *…before moving it.*) | **Open Duct**, **Delete Duct**, **Up** and **Down** work on the selected row |
+| **No calculation** — *Save at least one channel in your recent calculations before exporting to the project.* | **Save to Project** with an empty table |
+| **Error** — *Failed to save project: …* | The project could not be saved |
+| **Save Complete** — *Duct calculations saved in the project.* | The table is now in the project |
+| **Unsaved changes** — *The recent calculations are not in the project yet. Save them?* | You are closing the window with changes not yet saved |
+| The Altitude field is red and the results are empty | The altitude is outside −500…10 000 m |
 
 ---
 
 ## Practical tips
 
-- **Step size**: keep the step at 25 mm or 50 mm for rectangular ducts to match standard fabrication sizes.
-- **Aspect ratio**: a ratio greater than 3:1 increases pressure losses and fabrication cost. MECHA flags the violation in red; consider splitting the section into two parallel branches or switching to a larger single dimension.
-- **Rectangular vs circular**: for equal flow, a circular duct always has a lower pressure drop per metre. Use rectangular only where ceiling plenum height is the binding constraint.
-- **Library synchronisation**: roughness values come from `hvac_materials.json` in the `libraries\` folder. Editing it in the Settings Wizard takes effect immediately after a restart.
-- **Temperature effect**: air density and viscosity change significantly with temperature. Always set the correct supply-air temperature before sizing.
-- **Auto-sizing rounding**: the auto-sized dimension is always rounded up (conservative), never down, so the calculated pressure drop and velocity will always be at or below the constraint — never above.
+- **Step size**: a step of 25 mm or 50 mm is a convenient choice to match common fabrication sizes.
+- **Ratio**: a ratio of the sides above 3:1 is generally best avoided in practice, because it makes the duct more expensive to build and tends to increase pressure losses. This is a practical rule of thumb, not a rule of the program: MECHA only highlights the sides when the ratio is above the limit you set.
+- **Comparing solutions**: size the same flow rate in **Rectangular** and in **Circular** geometry and click **Save Duct** each time: the table shows both solutions side by side.
+- **Material library**: the list of materials and their roughness come from the *Material duct* library. To use a different file, open **Edit → Settings → Libraries** (from this window or from the main window), click **Open** next to **Material duct**, choose the file and click **Save** (see [First launch](Getting-Started-First-Launch)). The list is read when the window opens: close and reopen **Ductwork** to see the change.
+- **Temperature and altitude**: air density and viscosity change with both. Set the temperature of the air in the duct and the altitude of the site before sizing.
+- **Auto-sizing rounding**: the calculated dimension is always rounded up to the next step, so the pressure losses and the velocity are at or below the limits.
+- **Online help**: **Info → Online Wiki** opens this page in your browser.
+- **Check the results.** MECHA is a calculation aid: always verify the results before professional use.
 
 ---
 
-> 🔍 **Theory in the MECHA - Ductwork panel not yet implemented**
-
----
+> 🔍 **For the underlying theory**
+> Open this module in MECHA and click the green **Theory** button.
+> The panel contains formulas, working assumptions, validity ranges, and bibliographic references for the currently active tab.
 
 *[← Back to Home](Home)*

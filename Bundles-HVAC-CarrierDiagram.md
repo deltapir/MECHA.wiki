@@ -2,7 +2,7 @@
 
 > **Bundle:** 🌡️ HVAC
 
-> ℹ️ This page has been updated to match MECHA version `0.2.5`.
+> ℹ️ This page has been updated to match MECHA version `0.5.0`.
 
 > ⚠️ **This module is currently under active design and development.**
 > Features, workflows, and UI elements described here may change between versions.
@@ -192,10 +192,7 @@ The chart renders six independent curve families. Each family can be shown or hi
 - **Validation errors**: if the Advanced Properties panel shows a red error block, the entered parameter combination is physically inconsistent (e.g. Tbs below dew point). Correct the inputs before using the values in a design calculation.
 - **Clicking a point on the chart**: clicking a symbol on the diagram is the fastest way to inspect a specific air state — no need to scroll through the Points table first.
 - **Shared license**: the Carrier Diagram and the [Psychrometrics](Bundles-HVAC-Psychrometrics) calculator share the same license bundle (`module.HVAC_Psicrometria`). Both are unlocked together.
-
----
-
-> 🔍 **Theory panel not yet implemented for this module.**
+- **Check the results.** MECHA is a calculation aid: always verify the results before professional use.
 
 ---
 

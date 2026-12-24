@@ -1,82 +1,90 @@
 # Theory Panel
 
-> ℹ️ This page has been updated to match MECHA version `0.2.4`.
+> ℹ️ This page has been updated to match MECHA version `0.3.0.1-beta`.
 
 > Section: **Core Concepts**
 
-Every calculation module in MECHA includes a built-in Theory & Bibliography panel that documents the formulas, assumptions, and sources behind each result.
+Some calculation windows in MECHA include a built-in **Theory** panel that documents the formulas, assumptions and sources behind each result. Panels are added progressively: this page lists the windows that already have one.
 
 ## Contents
 
-- [Theory Panel](#theory-panel)
-  - [Contents](#contents)
-  - [The theory button](#the-theory-button)
-  - [What the theory panel is for](#what-the-theory-panel-is-for)
-  - [Available offline](#available-offline)
-  - [Structure of a theory page](#structure-of-a-theory-page)
-    - [Overview](#overview)
-    - [Formulas](#formulas)
-    - [Sources and bibliography](#sources-and-bibliography)
-    - [Glossary](#glossary)
+- [The Theory button](#the-theory-button)
+- [Windows with a Theory panel](#windows-with-a-theory-panel)
+- [What the Theory panel is for](#what-the-theory-panel-is-for)
+- [Available offline](#available-offline)
+- [Structure of a theory page](#structure-of-a-theory-page)
+- [Theory in the PDF report](#theory-in-the-pdf-report)
 
 ---
 
-## The theory button
+## The Theory button
 
-Every module that has a theory panel exposes a **green Theory button**.
-The button is visually identical across all modules — same colour, same icon — so you can always easily find it regardless of which module you are using.
+Every window that has a theory panel shows a green **Theory** button.
+The button looks the same in all windows, so you can always find it easily.
 
-Clicking the button **toggles the theory panel open or closed**.
+Clicking the button **opens or closes the Theory panel** on the side of the window. The panel is closed when the window opens.
 
 ![Theory button](images/theory-button.svg)
 
 ---
 
-## What the theory panel is for
+## Windows with a Theory panel
 
-The theory panel answers the question *"where does this result come from?"* without requiring you to leave the application or consult external documentation.
+| Window | Bundle | Theory pages |
+|---|---|---|
+| [Plant Equipment](Bundles-Hydronics-PlantEquipment) | 💧 Hydronics | One page per tab: **Safety Valve**, **Manifold**, and the **Expansion Vessel** sub-tabs **Solar**, **DHW**, **Heating**, **Raccolta R**. The panel follows the active tab |
+| [Fluid Piping](Bundles-Hydronics-Piping) | 💧 Hydronics | Fluid piping |
+| [Hydronic Networks](Bundles-Hydronics-Networks) | 💧 Hydronics | Hydronic networks |
+| [Steam Piping](Bundles-Steam-Piping) | ♨️ Steam and Condensate | Steam |
+| [Condensate and Flash Steam Piping](Bundles-Steam-Condensate) | ♨️ Steam and Condensate | Condensate network |
+| [Steam Tables](Bundles-Steam-SteamTables) | ♨️ Steam and Condensate | Steam tables (saturated water and steam) |
+| [Compressed Gas Piping](Bundles-CompressedGases-Piping) | ⚡ Compressed Gases | Compressed gas piping |
+| [Ductwork](Bundles-HVAC-Ductworks) | 🌡️ HVAC | Ductwork |
 
-It is designed to serve two roles simultaneously:
+---
+
+## What the Theory panel is for
+
+The Theory panel answers the question *"where does this result come from?"* without leaving the application.
 
 **For the engineer doing the calculation**
-- Verify that the formula being used matches the method required by the project specification or the applicable norm
+- Check that the method used matches the one required by the project specification or by the applicable standard
 - Check validity ranges and working assumptions before trusting a result
-- Identify the bibliographic source for inclusion in a design report or calculation note
+- Find the bibliographic source to quote in a design report or calculation note
 
 **For anyone reviewing the work**
-- Understand exactly which model and which equation produced a given output
-- Trace every result back to a published, citable reference
+- Understand which model and which equation produced a given output
+- Trace every result back to a published reference
 
 ---
 
 ## Available offline
 
-Theory panels are bundled inside the MECHA installation.
-They do **not** require an internet connection — the full content is available offline, including mathematical equations and all bibliographic references.
+Theory pages are installed together with MECHA.
+They do **not** need an internet connection: the full content, equations included, is available offline. The pages are shown in the language of the interface (English or Italian).
 
 ---
 
 ## Structure of a theory page
 
-Every theory page follows the same minimum structure:
+Theory pages share a common structure. The exact titles can vary slightly from page to page:
 
-### Overview
-A short description of what the module calculates, what the inputs are, and what outputs it produces. Includes the list of calculated quantities and the two (or more) calculation directions if applicable.
+| Section | What you find |
+|---|---|
+| **Overview** | What the window calculates, its inputs and outputs |
+| **Formulas** | The equations used, numbered, in the same order as the calculation, each with the meaning of every symbol |
+| **Assumptions and limitations** | Working assumptions and validity ranges |
+| **Interface fields** | *(some pages)* The fields of the window, group by group |
+| **Sources** | Standards, handbooks and papers cited in the page |
+| **Glossary** | The symbols used in the page and in the window, with units and a short description |
 
-### Formulas
-The complete set of equations used by the module, presented in the same sequence as the calculation flow. Each formula is:
-- numbered for traceability
-- written in standard mathematical notation (rendered via KaTeX)
-- accompanied by a legend that defines every symbol, unit of measure, and sign convention
+Some pages have additional sections, for example the tables of coefficients used by the Safety Valve tab, or the calculation path for each gas in the Compressed Gas Piping window.
 
-### Sources and bibliography
-A list of the bibliographic references cited in the formulas section: standards, handbooks, and peer-reviewed papers where applicable.
+---
 
-### Glossary
-A summary table listing all the variables found in the theory panel and used directly in the calculation module, including units of measurement and a brief description.
+## Theory in the PDF report
 
-> ℹ️ **Note**
-> Not every module has a theory panel yet. Panels are added progressively as modules reach their stable implementation. 
+When you export a report from a window with a Theory panel, choose **Content → Results and theory** in the **Export report** window: the theory pages become the chapter *Theory and calculation procedure* of the PDF. The *Overview* and *Interface fields* sections are not copied into the report. See [Reports](Concepts-Reports#chapter-2--theory-and-calculation-procedure).
 
 ---
 
