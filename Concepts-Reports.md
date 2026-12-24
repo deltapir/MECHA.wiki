@@ -2,7 +2,7 @@
 
 > Section: **Core Concepts**
 
-> ℹ️ This page has been updated to match MECHA version `0.5.0`.
+> ℹ️ This page has been updated to match MECHA version `0.3.0.1-beta`.
 
 Every calculation window can export its results to a PDF calculation report, ready to be attached to a design document. This page explains how to export a report, what each option does and what the PDF contains.
 
